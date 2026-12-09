@@ -71,6 +71,7 @@ public sealed class Selector
         var unsolved = need.ToList();
         // Лучший частичный результат (сколько адресов сервиса ожило) — на случай, если полностью не починит ничто.
         var best = need.ToDictionary(s => s.Id, s => (score: OkCount(baseline[s.Id]), strat: (StrategyDef?)null));
+        var startFails = 0;
         for (var i = 0; i < strategies.Count && unsolved.Count > 0; i++)
         {
             ct.ThrowIfCancellationRequested();
@@ -90,9 +91,17 @@ public sealed class Selector
             if (!await _engine.StartAsync(ConfigBuilder.Build(cfg, _data), null, ct))
             {
                 report.AppendLine($"[{strat.Id}] не запустился: {_engine.LastError}");
-                if (i == 0 && !Paths.EngineLooksComplete(out _)) throw new InvalidOperationException(_engine.LastError);
+                // Несколько отказов подряд — проблема не в методе, а в движке/драйвере. Нет смысла перебирать дальше.
+                if (++startFails >= 3 || !Paths.EngineLooksComplete(out _))
+                {
+                    SaveReport(report.ToString());
+                    throw new InvalidOperationException(_engine.LastError +
+                        "\n\nЧасто причина — антивирус удалил или заблокировал WinDivert64.sys из папки engine. " +
+                        "Добавьте папку Лазейки в исключения антивируса и распакуйте архив заново.");
+                }
                 continue;
             }
+            startFails = 0;
 
             var res = await _checker.CheckAsync(unsolved, ct);
             await _engine.StopAsync();

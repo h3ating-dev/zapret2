@@ -108,6 +108,11 @@ public sealed class Engine : IDisposable
             return true;
         }
 
+        if (ct.IsCancellationRequested)
+        {
+            await StopAsync();
+            ct.ThrowIfCancellationRequested();
+        }
         var tail = TailText();
         await StopAsync();
         Fail("Движок не запустился." + (tail.Length > 0 ? "\n\n" + tail : ""));
