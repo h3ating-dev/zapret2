@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Bg" Color="#16181D"/>
+    <SolidColorBrush x:Key="Surface" Color="#20232A"/>
+    <SolidColorBrush x:Key="SurfaceHover" Color="#2A2E37"/>
+    <SolidColorBrush x:Key="SurfacePressed" Color="#323743"/>
+    <SolidColorBrush x:Key="BorderBrushSoft" Color="#2F333D"/>
+    <SolidColorBrush x:Key="Text" Color="#F3F4F6"/>
+    <SolidColorBrush x:Key="TextDim" Color="#9CA3AF"/>
+    <SolidColorBrush x:Key="BannerBg" Color="#1E3A5F"/>
+</ResourceDictionary>

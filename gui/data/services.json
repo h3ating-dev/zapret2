@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "letter": "▶",
+      "color": "#FF0033",
+      "hosts": [
+        "youtube.com", "youtu.be", "youtube-nocookie.com", "youtubei.googleapis.com",
+        "googlevideo.com", "ytimg.com", "ggpht.com", "jnn-pa.googleapis.com",
+        "youtube.googleapis.com", "yt.be"
+      ],
+      "checks": [
+        { "url": "https://www.youtube.com/", "kind": "http" },
+        { "url": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg", "kind": "http" },
+        { "url": "youtube-video", "kind": "tls" }
+      ]
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "letter": "D",
+      "color": "#5865F2",
+      "hosts": [
+        "discord.com", "discord.gg", "discordapp.com", "discordapp.net", "discord.media",
+        "discordcdn.com", "discord.app", "discord.co", "discord.dev", "discord.gift",
+        "discord.new", "discordstatus.com", "dis.gd", "discord-attachments-uploads-prd.storage.googleapis.com"
+      ],
+      "checks": [
+        { "url": "https://discord.com/", "kind": "http" },
+        { "url": "https://gateway.discord.gg/", "kind": "tls" },
+        { "url": "https://cdn.discordapp.com/", "kind": "tls" }
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "letter": "G",
+      "color": "#8B5CF6",
+      "hosts": [
+        "github.com", "githubusercontent.com", "githubassets.com", "github.io",
+        "github.blog", "githubstatus.com", "ghcr.io"
+      ],
+      "checks": [
+        { "url": "https://github.com/", "kind": "http" },
+        { "url": "https://raw.githubusercontent.com/bol-van/zapret2/master/docs/manual.md", "kind": "http" },
+        { "url": "https://github.githubassets.com/", "kind": "tls" }
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram (сайт)",
+      "letter": "T",
+      "color": "#229ED9",
+      "hosts": [
+        "telegram.org", "web.telegram.org", "t.me", "telegram.me", "telesco.pe",
+        "tdesktop.com", "telegra.ph", "cdn-telegram.org"
+      ],
+      "checks": [
+        { "url": "https://web.telegram.org/", "kind": "http" },
+        { "url": "https://telegram.org/", "kind": "http" }
+      ]
+    },
+    {
+      "id": "rutracker",
+      "name": "rutracker",
+      "letter": "R",
+      "color": "#2E7D32",
+      "hosts": [ "rutracker.org", "rutracker.cc", "rutracker.net" ],
+      "checks": [
+        { "url": "https://rutracker.org/forum/index.php", "kind": "http" }
+      ]
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "letter": "T",
+      "color": "#9146FF",
+      "hosts": [
+        "twitch.tv", "ttvnw.net", "jtvnw.net", "twitchcdn.net", "twitchsvc.net",
+        "live-video.net", "twitch.a2z.com"
+      ],
+      "checks": [
+        { "url": "https://www.twitch.tv/", "kind": "http" },
+        { "url": "https://static-cdn.jtvnw.net/", "kind": "tls" }
+      ]
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "letter": "X",
+      "color": "#71767B",
+      "hosts": [ "x.com", "twitter.com", "twimg.com", "t.co" ],
+      "checks": [
+        { "url": "https://x.com/", "kind": "http" },
+        { "url": "https://abs.twimg.com/", "kind": "tls" }
+      ]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "letter": "I",
+      "color": "#E1306C",
+      "hosts": [ "instagram.com", "cdninstagram.com", "ig.me" ],
+      "checks": [
+        { "url": "https://www.instagram.com/", "kind": "http" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Lazeyka — синхронизация с оригиналом zapret2
+
+# Раз в неделю подтягивает свежий код из bol-van/zapret2 в master форка
+# (то же, что кнопка «Sync fork» на GitHub). Папку gui/ это не трогает.
+# Если в оригинале поменялись файлы workflow, GitHub не даст сделать это автоматически —
+# тогда нажмите «Sync fork» на странице репозитория вручную.
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/merge-upstream" -f branch=master \
+            || echo "::warning::Автосинхронизация не удалась — нажмите «Sync fork» на странице репозитория."

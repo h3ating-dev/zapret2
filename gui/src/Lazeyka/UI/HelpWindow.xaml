@@ -1,0 +1,60 @@
+<Window x:Class="Lazeyka.UI.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Помощь — Лазейка" Width="560" Height="680"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource Bg}" FontFamily="{StaticResource UiFont}" Icon="/Assets/lazeyka.ico">
+    <Window.Resources>
+        <Style x:Key="H" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,14,0,4"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        </Style>
+        <Style x:Key="P" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="21"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="22,18,22,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Как пользоваться" FontSize="22" FontWeight="SemiBold"/>
+
+                <TextBlock Style="{StaticResource H}" Text="1. Нажмите большую кнопку внизу"/>
+                <TextBlock Style="{StaticResource P}" Text="В первый раз Лазейка сама проверит, какие сайты заблокированы, и переберёт способы обхода. Это занимает пару минут. Потом включение — мгновенное."/>
+
+                <TextBlock Style="{StaticResource H}" Text="2. Что значат цвета"/>
+                <TextBlock Style="{StaticResource P}">
+                    <Run Foreground="#22C55E" Text="●"/> работает
+                    <LineBreak/><Run Foreground="#F59E0B" Text="●"/> работает, но медленно или не полностью
+                    <LineBreak/><Run Foreground="#EF4444" Text="●"/> не открывается
+                    <LineBreak/><Run Foreground="#3B82F6" Text="●"/> проверяю прямо сейчас
+                    <LineBreak/>Наведите мышку на сервис — увидите подробности.
+                </TextBlock>
+
+                <TextBlock Style="{StaticResource H}" Text="3. Что-то перестало работать"/>
+                <TextBlock Style="{StaticResource P}" Text="Провайдеры иногда меняют блокировки. Нажмите «Подобрать заново» — Лазейка найдёт новый рабочий способ. Если не помогло — ⚙ → «Отчёт для помощи» и отправьте архив тому, кто помогает."/>
+
+                <TextBlock Style="{StaticResource H}" Text="4. «Нужен VPN» — что это?"/>
+                <TextBlock Style="{StaticResource P}" Text="Некоторые сайты заблокированы не по имени, а по адресу сервера, или сам сайт не пускает пользователей из России. Обмануть такую блокировку Лазейка не может — тут поможет только VPN. Лазейка не VPN: она не скрывает ваш IP и не шифрует трафик."/>
+
+                <TextBlock Style="{StaticResource H}" Text="5. YouTube в браузере всё ещё тормозит"/>
+                <TextBlock Style="{StaticResource P}" Text="Закройте и заново откройте браузер после включения. Если не помогло — нажмите «Подобрать заново»."/>
+
+                <TextBlock Style="{StaticResource H}" Text="6. Ругается Windows или антивирус"/>
+                <TextBlock Style="{StaticResource P}" Text="Windows может написать «Система Windows защитила ваш компьютер» — нажмите «Подробнее» → «Выполнить в любом случае». Антивирусы иногда ругаются на драйвер WinDivert, через который работает zapret, — это ложная тревога. Скачивайте Лазейку только со страницы проекта на GitHub!"/>
+
+                <TextBlock Style="{StaticResource H}" Text="7. Работает в фоне"/>
+                <TextBlock Style="{StaticResource P}" Text="Когда обход включён, окно можно закрыть — Лазейка останется в трее (значок у часов). Раз в 30 минут она тихо проверяет сайты и скажет, если что-то сломалось."/>
+            </StackPanel>
+        </ScrollViewer>
+        <Button Grid.Row="1" Style="{StaticResource SoftButton}" Content="Понятно" Margin="0,14,0,0" Click="Close_Click"/>
+    </Grid>
+</Window>

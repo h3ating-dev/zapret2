@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Lazeyka</AssemblyName>
+    <RootNamespace>Lazeyka</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\lazeyka.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <Product>Лазейка</Product>
+    <Description>Неофициальная оболочка для zapret2 (bol-van)</Description>
+    <Copyright>GUI: h3ating-dev, MIT. Движок zapret2: bol-van, MIT.</Copyright>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\data\services.json" LogicalName="data.services.json" />
+    <EmbeddedResource Include="..\..\data\strategies.json" LogicalName="data.strategies.json" />
+    <EmbeddedResource Include="..\..\data\lua\*.lua" LogicalName="data.lua.%(Filename)%(Extension)" />
+    <Resource Include="Assets\lazeyka.ico" />
+  </ItemGroup>
+
+</Project>
